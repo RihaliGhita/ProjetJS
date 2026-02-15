@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Paiement | BookStore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+  <link rel="stylesheet" href="/BookStore_Frontend/src/css/checkout.css">
+</head>
+<body>
+
+<h1>Paiement sécurisé</h1>
+
+<form id="checkoutForm">
+
+  <h3>Informations de paiement</h3>
+
+  <label>Type de carte</label>
+  <select id="cardType" required>
+    <option value="">-- Choisir --</option>
+    <option value="VISA">Visa</option>
+    <option value="MASTERCARD">MasterCard</option>
+  </select>
+
+  <label>Numéro de carte</label>
+  <input type="text" id="cardNumber" placeholder="**** **** **** 1234" required>
+
+  <label>Date d’expiration</label>
+  <input type="month" id="expiry" required>
+
+  <label>CVV</label>
+  <input type="password" id="cvv" required>
+
+  <button type="submit">Payer et télécharger mes livres</button>
+
+</form>
+
+<script type="module" src="/BookStore_Frontend/src/controller/Payment.js"></script>
+</body>
+</html>

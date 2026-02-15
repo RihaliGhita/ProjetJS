@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="BookStore - Votre bibliothèque numérique. Découvrez des milliers d'e-books dans tous les genres.">
+    <title>BookStore | E-Book Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/BookStore_Frontend/src/css/Style.css">
+</head>
+
+<body>
+  <div class="container">
+    <header class="biblio-header">
+        <h1>📚 Ma Bibliothèque</h1>
+        <p>Retrouvez ici tous vos e-books achetés.</p>
+    </header>
+    <div id="libraryGrid" class="books-grid">
+        </div>
+</div>
+
+<style>
+    .biblio-header { text-align: center; margin: 40px 0; }
+    .books-grid { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+        gap: 25px; 
+    }
+    .book-card {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    .book-card img { width: 100%; border-radius: 8px; margin-bottom: 15px; }
+    .btn-download {
+        display: inline-block;
+        padding: 10px 20px;
+        background: #d2cf69;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        margin-top: 10px;
+    }
+</style>
+
+<script type="module" src="/BookStore_Frontend/src/controller/library.js"></script>
+
+    
+</body>
+</html>

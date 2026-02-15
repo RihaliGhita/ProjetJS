@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - E-BookStore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/BookStore_Frontend/src/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="logo">📚 Admin<span>Store</span></div>
+            <nav class="admin-nav">
+                <a href="Dashboard.html" class="nav-item">🏠 Boutique</a>
+                <a href="#" class="nav-item active">➕ Ajouter un E-Book</a>
+                <a href="admin_orders.html" class="nav-item">📊 Historique Ventes</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="content-header">
+                <h1>Gestion de la Bibliothèque</h1>
+                <p>Ajoutez de nouveaux livres numériques et leurs fichiers PDF.</p>
+            </header>
+
+            <section class="form-container">
+                <form id="addBookForm" enctype="multipart/form-data">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="title">Titre de l'E-Book</label>
+                            <input type="text" id="title" name="title" required placeholder="Ex: Apprendre NestJS">
+                        </div>
+                        <div class="form-group">
+                            <label for="author">Auteur</label>
+                            <input type="text" id="author" name="author" required placeholder="Ex: Jean Dupont">
+                        </div>
+                        <div class="form-group">
+                            <label for="price">Prix (MAD)</label>
+                            <input type="number" id="price" name="price" step="0.01" required placeholder="99.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Catégorie</label>
+                            <select id="category" name="category" required>
+                                <option value="fiction">Fiction</option>
+                                <option value="romance">Romance</option>
+                                <option value="thriller">Thriller</option>
+                                <option value="fantasy">Fantasy</option>
+                                <option value="biography">Biographie</option>
+                                <option value="business">Business</option>
+                                <option value="scifi">Sci-Fi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Résumé du livre</label>
+                        <textarea id="description" name="description" rows="4" placeholder="Décrivez le contenu du livre..."></textarea>
+                    </div>
+
+                    <div class="upload-section">
+                        <div class="form-group">
+                            <label for="cover">Image de couverture (.jpg, .png)</label>
+                            <input type="file" id="cover" name="cover" accept="image/*" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pdf">Fichier E-Book (PDF uniquement)</label>
+                            <input type="file" id="pdf" name="pdf" accept="application/pdf" required>
+                            <small>Ce fichier sera stocké de manière sécurisée.</small>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">✅ Enregistrer et Publier</button>
+                </form>
+            </section>
+            <section class="list-container">
+    <h2>Livres en ligne</h2>
+    <div id="adminBooksList" class="admin-books-grid">
+        </div>
+</section>
+        </main>
+    </div>
+
+    <script type="module" src="/BookStore_Frontend/src/controller/admin.js"></script>
+</body>
+</html>

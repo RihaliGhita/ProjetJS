@@ -1,0 +1,306 @@
+ :root {
+            --bg-primary: #FFFDF7;
+            --bg-secondary: #FFF9E6;
+            --bg-card: rgba(255, 248, 220, 0.6);
+            --text-primary: #2D2A1F;
+            --text-secondary: #5C5647;
+            --text-muted: #8A8272;
+            --accent-primary: #D4A017;
+            --accent-secondary: #F0C75E;
+            --accent-gold: #B8860B;
+            --gradient-primary: linear-gradient(135deg, #D4A017 0%, #F0C75E 50%, #FFD700 100%);
+            --border-color: rgba(212, 160, 23, 0.25);
+            --shadow-gold: 0 8px 32px rgba(212, 160, 23, 0.2);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition-normal: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FFFDF7 0%, #FFF8DC 50%, #FFEAA7 100%);
+            padding: 20px;
+            position: relative;
+            overflow: auto;
+        }
+
+        /* Décoration de fond */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 20% 20%, rgba(255, 215, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(212, 160, 23, 0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(2%, 2%) rotate(5deg);
+            }
+        }
+
+        /* Container Login */
+        .login-container {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            z-index: 1;
+        }
+
+        /* Card Login */
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+            box-shadow: var(--shadow-gold), 0 24px 48px rgba(0, 0, 0, 0.08);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Logo */
+        .logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .logo-text {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo-text span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Titre */
+        .login-title {
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            animation: slideIn 0.6s ease 0.1s both;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            font-size: 0.95rem;
+            animation: slideIn 0.6s ease 0.2s both;
+        }
+
+        /* Formulaire */
+        #loginForm {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            animation: slideIn 0.6s ease 0.3s both;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+            opacity: 0.6;
+            pointer-events: none;
+            transition: opacity var(--transition-normal);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+            opacity: 0.8;
+            cursor: pointer;
+            transition: opacity var(--transition-normal);
+        }
+
+        #loginForm input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-primary);
+            background: rgba(255, 248, 220, 0.5);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            outline: none;
+            transition: all var(--transition-normal);
+        }
+
+        /* Espace spécifique pour le champ mot de passe afin d'accueillir l'icône à droite */
+        #loginForm input#password {
+            padding-right: 50px;
+        }
+
+        #loginForm input::placeholder {
+            color: var(--text-muted);
+        }
+
+        #loginForm input:focus {
+            border-color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.15);
+        }
+
+        #loginForm input:focus+.input-icon,
+        .input-group:hover .input-icon {
+            opacity: 1;
+        }
+
+        /* Bouton */
+        #loginForm button {
+            width: 100%;
+            padding: 16px 28px;
+            margin-top: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(212, 160, 23, 0.4);
+            transition: all var(--transition-normal);
+        }
+
+        #loginForm button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(255, 215, 0, 0.5);
+        }
+
+        #loginForm button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Séparateur */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 24px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            animation: slideIn 0.6s ease 0.5s both;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        /* Lien inscription */
+        .register-link {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            animation: slideIn 0.6s ease 0.6s both;
+        }
+
+        .register-link a {
+            color: var(--accent-gold);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color var(--transition-normal);
+        }
+
+        .register-link a:hover {
+            color: var(--accent-primary);
+            text-decoration: underline;
+        }
+
+        /* Lien retour */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color var(--transition-normal);
+            animation: slideIn 0.6s ease 0.7s both;
+        }
+
+        .back-link:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 36px 24px;
+            }
+
+            .logo-text {
+                font-size: 1.5rem;
+            }
+        }

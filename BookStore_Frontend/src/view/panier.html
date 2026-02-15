@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Panier | E-Book Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/BookStore_Frontend/src/css/Style.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>🛒 Mon Panier</h1>
+    <a href="index.html" class="back-link">← Continuer mes achats</a>
+</header>
+
+<main class="cart-page">
+
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Livre</th>
+                <th>Prix</th>
+                <th>Quantité</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="cartItems">
+            <!-- Produits dynamiques -->
+        </tbody>
+    </table>
+
+    <div class="cart-summary">
+        <h3>Total à payer : <span id="cartTotal">0</span> DH</h3>
+        <button id="checkoutBtn">Valider la commande</button>
+    </div>
+
+</main>
+
+<script src="/BookStore_Frontend/src/controller/PanierController.js"></script>
+</body>
+</html>

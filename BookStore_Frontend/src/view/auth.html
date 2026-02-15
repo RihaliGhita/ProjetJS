@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentification - E-BookStore</title>
+    <link rel="stylesheet" href="/BookStore_Frontend/src/css/auth.css">
+</head>
+<body>
+     <div class="login-container">
+        <div class="login-card">
+            <!-- Logo -->
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                <div class="logo-text">E-Book<span>Store</span></div>
+            </div>
+
+            <!-- Titre -->
+            <h1 class="login-title">Bienvenue</h1>
+            <p class="login-subtitle">Connectez-vous à votre compte</p>
+
+            <!-- Formulaire -->
+            <form id="loginForm">
+                 <div class="input-group">
+                    <input type="email" id="email" placeholder="Email" required>
+                    <span class="input-icon">📧</span>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Mot de passe" required>
+                    <span class="input-icon">🔒</span>
+                    <span id="displayPassword" class="toggle-password">👁</span>
+                </div>
+                <button type="submit">Connexion</button>
+            </form>
+             <!-- Séparateur -->
+            <div class="divider">ou</div>
+
+            <!-- Lien inscription -->
+            <p class="register-link">
+                Pas encore de compte ? <a href="register.html">Créer un compte</a>
+            </p>
+
+            <!-- Entrer -->
+            <a href="Dashboard.html" class="back-link">
+                -> Bienvenue sur E-BookStore! Explorez notre collection de livres et profitez de votre lecture!
+                
+            </a>
+        </div>
+    </div>
+
+    <script type="module" src="/BookStore_Frontend/src/controller/auth.js"></script>
+
+    
+</body>
+</html>
